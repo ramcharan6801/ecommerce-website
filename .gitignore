@@ -1,0 +1,17 @@
+# Compiled class files
+*.class
+backend/bin/
+backend/WebContent/WEB-INF/classes/
+
+# IDE
+.vscode/
+
+# OS junk
+.DS_Store
+**/.DS_Store
+
+# Backups
+*.sql.bak
+
+# Logs
+*.log
