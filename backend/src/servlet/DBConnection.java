@@ -13,11 +13,11 @@ public class DBConnection {
 
             Class.forName("com.mysql.cj.jdbc.Driver");
 
-            con = DriverManager.getConnection(
-                "jdbc:mysql://127.0.0.1:3306/btechdeals?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC",
-                "root",
-                "Srinu.1234"
-            );
+            String dbUrl = System.getenv("DB_URL");
+            String dbUser = System.getenv("DB_USER");
+            String dbPassword = System.getenv("DB_PASSWORD");
+
+            con = DriverManager.getConnection(dbUrl, dbUser, dbPassword);
 
             System.out.println("Database Connected");
 

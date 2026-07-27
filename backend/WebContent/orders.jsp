@@ -6,8 +6,8 @@
     <title>My Orders</title>
     <style>
         body { font-family: Arial; margin: 0; padding: 0; }
-        .navbar { background: #131921; color: white; padding: 10px 20px; display: flex; justify-content: space-between; align-items: center; }
-        .navbar h1 { color: #ff9900; margin: 0; }
+        .navbar { background: #1b1f3b; color: white; padding: 10px 20px; display: flex; justify-content: space-between; align-items: center; }
+        .navbar h1 { color: #7c5cff; margin: 0; }
         .orders { padding: 20px; }
         table { width: 100%; border-collapse: collapse; }
         th { background: #f0f0f0; padding: 10px; text-align: left; }
@@ -18,7 +18,7 @@
 <body>
 
 <div class="navbar">
-    <h1>amazon</h1>
+    <h1>B-Tech Deals</h1>
     <span>Welcome, <%= session.getAttribute("email") %></span>
     <a href="products" style="color:white;">🛍 Shop</a>
     <a href="cart" style="color:white;">🛒 Cart</a>

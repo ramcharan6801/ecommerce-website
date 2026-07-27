@@ -90,6 +90,13 @@ function processPayment() {
         alert("Please fill all payment details!");
         return;
     }
+    let address = document.getElementById("address").value;
+let phone = document.getElementById("phone").value;
+
+if(address === "" || phone === "") {
+    alert("Please fill your address and phone number!");
+    return;
+}
 
     if(cardNumber.replace(/\s/g,"").length < 16) {
         alert("Please enter valid 16 digit card number!");
@@ -114,11 +121,16 @@ function processPayment() {
 }
 
 function placeOrder() {
+    let address = document.getElementById("address").value;
+    let phone = document.getElementById("phone").value;
+
     fetch("http://localhost:8080/backend/orders?userEmail=" + encodeURIComponent(userEmail), {
         method: "POST",
         credentials: "include",
         headers: { "Content-Type": "application/x-www-form-urlencoded" },
-        body: "userEmail=" + encodeURIComponent(userEmail)
+        body: "userEmail=" + encodeURIComponent(userEmail) +
+              "&address=" + encodeURIComponent(address) +
+              "&phone=" + encodeURIComponent(phone)
     })
     .then(() => {
         localStorage.removeItem("cartItems");

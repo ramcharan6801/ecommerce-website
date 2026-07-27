@@ -6,20 +6,20 @@
     <title>My Cart</title>
     <style>
         body { font-family: Arial; margin: 0; padding: 0; }
-        .navbar { background: #131921; color: white; padding: 10px 20px; display: flex; justify-content: space-between; align-items: center; }
-        .navbar h1 { color: #ff9900; margin: 0; }
+        .navbar { background: #1b1f3b; color: white; padding: 10px 20px; display: flex; justify-content: space-between; align-items: center; }
+        .navbar h1 { color: #7c5cff; margin: 0; }
         .cart { padding: 20px; }
         table { width: 100%; border-collapse: collapse; }
         th { background: #f0f0f0; padding: 10px; text-align: left; }
         td { padding: 10px; border-bottom: 1px solid #ddd; }
-        .total { font-size: 20px; font-weight: bold; color: #B12704; padding: 20px 0; }
-        .btn { background: #ff9900; border: none; padding: 8px 15px; cursor: pointer; border-radius: 4px; }
+        .total { font-size: 20px; font-weight: bold; color: #00d9a3; padding: 20px 0; }
+        .btn { background: #7c5cff; border: none; padding: 8px 15px; cursor: pointer; border-radius: 4px; }
     </style>
 </head>
 <body>
 
 <div class="navbar">
-    <h1>amazon</h1>
+    <h1>B-Tech Deals</h1>
     <span>Welcome, <%= session.getAttribute("email") %></span>
     <a href="products" style="color:white;">Continue Shopping</a>
     <a href="login.html" style="color:white;">Logout</a>

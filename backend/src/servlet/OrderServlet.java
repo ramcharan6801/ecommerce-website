@@ -25,6 +25,9 @@ public class OrderServlet extends HttpServlet {
             }
         }
 
+        String address = request.getParameter("address");
+        String phone = request.getParameter("phone");
+
         System.out.println("Order email: " + email);
 
         if(email == null) {
@@ -34,7 +37,7 @@ public class OrderServlet extends HttpServlet {
         }
 
         OrderDAO dao = new OrderDAO();
-        boolean success = dao.placeOrder(email);
+        boolean success = dao.placeOrder(email, address, phone);
 
         response.setContentType("application/json");
         response.getWriter().println("{\"success\":" + success + "}");
