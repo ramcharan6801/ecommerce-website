@@ -12,7 +12,7 @@ function login() {
     }
 
     // Send to backend
-    fetch("http://localhost:8080/backend/login", {
+    fetch("https://btech-deals-backend.onrender.com/backend/login", {
         method: "POST",
         credentials: "include",
         headers: {

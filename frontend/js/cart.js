@@ -6,7 +6,7 @@ if(!userEmail) {
 }
 
 function restoreSession() {
-    return fetch("http://localhost:8080/backend/login", {
+    return fetch("https://btech-deals-backend.onrender.com/backend/login", {
         method: "POST",
         headers: { "Content-Type": "application/x-www-form-urlencoded" },
         credentials: "include",
@@ -16,7 +16,7 @@ function restoreSession() {
 }
 
 function loadCartFromDB() {
-    fetch("http://localhost:8080/backend/api/cart?userEmail=" + encodeURIComponent(userEmail), {
+    fetch("https://btech-deals-backend.onrender.com/backend/api/cart?userEmail=" + encodeURIComponent(userEmail), {
         method: "GET",
         credentials: "include"
     })
@@ -25,7 +25,7 @@ function loadCartFromDB() {
     .catch(error => {
         console.log("Error:", error);
         restoreSession().then(() => {
-            fetch("http://localhost:8080/backend/api/cart?userEmail=" + encodeURIComponent(userEmail), {
+            fetch("https://btech-deals-backend.onrender.com/backend/api/cart?userEmail=" + encodeURIComponent(userEmail), {
                 method: "GET",
                 credentials: "include"
             })
@@ -85,7 +85,7 @@ function renderCart(items) {
 }
 
 function removeItem(cartId) {
-    fetch("http://localhost:8080/backend/api/cart/remove", {
+    fetch("https://btech-deals-backend.onrender.com/backend/api/cart/remove", {
         method: "POST",
         headers: { "Content-Type": "application/x-www-form-urlencoded" },
         credentials: "include",

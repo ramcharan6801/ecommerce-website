@@ -6,7 +6,7 @@ if(!userEmail) {
 }
 
 function restoreSession() {
-    return fetch("http://localhost:8080/backend/login", {
+    return fetch("https://btech-deals-backend.onrender.com/backend/login", {
         method: "POST",
         headers: { "Content-Type": "application/x-www-form-urlencoded" },
         credentials: "include",
@@ -22,7 +22,7 @@ function formatCard(input) {
 }
 
 function loadCheckout() {
-    fetch("http://localhost:8080/backend/api/cart?userEmail=" + encodeURIComponent(userEmail), {
+    fetch("https://btech-deals-backend.onrender.com/backend/api/cart?userEmail=" + encodeURIComponent(userEmail), {
         method: "GET",
         credentials: "include"
     })
@@ -31,7 +31,7 @@ function loadCheckout() {
     .catch(error => {
         console.log("Error:", error);
         restoreSession().then(() => {
-            fetch("http://localhost:8080/backend/api/cart?userEmail=" + encodeURIComponent(userEmail), {
+            fetch("https://btech-deals-backend.onrender.com/backend/api/cart?userEmail=" + encodeURIComponent(userEmail), {
                 method: "GET",
                 credentials: "include"
             })
@@ -124,7 +124,7 @@ function placeOrder() {
     let address = document.getElementById("address").value;
     let phone = document.getElementById("phone").value;
 
-    fetch("http://localhost:8080/backend/orders?userEmail=" + encodeURIComponent(userEmail), {
+    fetch("https://btech-deals-backend.onrender.com/backend/orders?userEmail=" + encodeURIComponent(userEmail), {
         method: "POST",
         credentials: "include",
         headers: { "Content-Type": "application/x-www-form-urlencoded" },
@@ -150,7 +150,7 @@ function placeOrder() {
 }
 
 function removeItem(cartId) {
-    fetch("http://localhost:8080/backend/api/cart/remove", {
+    fetch("https://btech-deals-backend.onrender.com/backend/api/cart/remove", {
         method: "POST",
         headers: { "Content-Type": "application/x-www-form-urlencoded" },
         credentials: "include",

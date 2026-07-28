@@ -11,7 +11,7 @@ function signup() {
         return;
     }
 
-    fetch("http://localhost:8080/backend/signup", {
+    fetch("https://btech-deals-backend.onrender.com/backend/signup", {
         method: "POST",
         credentials: "include",
         headers: {

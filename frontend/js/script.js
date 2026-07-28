@@ -11,7 +11,7 @@ function logout() {
     localStorage.removeItem("userEmail");
     localStorage.removeItem("cartItems");
     localStorage.setItem("cartCount", 0);
-    fetch("http://localhost:8080/backend/logout", {
+    fetch("https://btech-deals-backend.onrender.com/backend/logout", {
         method: "GET",
         credentials: "include"
     });
@@ -26,7 +26,7 @@ cart.innerText = cartCount;
 
 // Load products from backend
 function loadProductsFromDB() {
-    fetch("http://localhost:8080/backend/api/products", {
+    fetch("https://btech-deals-backend.onrender.com/backend/api/products", {
         method: "GET",
         credentials: "include"
     })
@@ -68,7 +68,7 @@ function addToCart(productId, name, price) {
 
     let userEmail = localStorage.getItem("userEmail");
 
-    fetch("http://localhost:8080/backend/cart", {
+    fetch("https://btech-deals-backend.onrender.com/backend/cart", {
         method: "POST",
         headers: {
             "Content-Type": "application/x-www-form-urlencoded"
